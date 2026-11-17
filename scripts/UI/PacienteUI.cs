@@ -30,6 +30,8 @@ namespace MissaoBios.scripts.UI
         private Button _botaoRemedio;
         private Tween _reacao;
         private string _mensagemJack = "";
+        private const string PastaMicro = "res://assets/art/microrganismos/";
+        private TextureRect _iconeMicro;
 
         public override void _Ready()
         {
@@ -39,6 +41,7 @@ namespace MissaoBios.scripts.UI
 
             _labelNome = ObterNo<Label>("Control/PainelInfo/LabelNome");
             _labelFicha = ObterNo<Label>("Control/PainelInfo/LabelFicha");
+            _iconeMicro = GetNodeOrNull<TextureRect>("Control/PainelInfo/LabelFicha/IconeMicro");
             _imagem = ObterNo<TextureRect>("Control/ImagemPaciente");
             _manchas = GetNodeOrNull<TextureRect>("Control/ImagemPaciente/ManchasPaciente"); // opcional
             for (int i = 0; i < 3; i++)
@@ -128,8 +131,8 @@ namespace MissaoBios.scripts.UI
 
             var linhas = new List<string>
             {
-                $"Temperatura: {Formatar(s.TemperaturaC)} °C",
-                $"Batimentos: {s.FrequenciaCardiacaBpm} por minuto",
+                $"Temperatura: {Formatar(s.TemperaturaC)} °C" + (s.TemperaturaC >= 38f ? " (febre)" : ""),
+                $"Coração: {s.FrequenciaCardiacaBpm} por minuto" + (s.FrequenciaCardiacaBpm >= 110 ? " (acelerado)" : ""),
                 $"Sintoma: {s.SintomaExtra}",
             };
             if (s.ManchaVisual != "nenhuma") linhas.Add($"Manchas {s.ManchaVisual}s na pele");
@@ -137,6 +140,7 @@ namespace MissaoBios.scripts.UI
             _labelFicha.Text = string.Join("\n", linhas);
 
             AplicarVisual(s);
+            AplicarIconeMicro(m);
         }
 
         // 38,5 em vez de 38.5, independente do idioma do computador.
@@ -178,6 +182,18 @@ namespace MissaoBios.scripts.UI
             }
         }
 
+        private void AplicarIconeMicro(Microrganismo m)
+        {
+            if (_iconeMicro == null) return;
+
+            string icone = $"{PastaMicro}icones/{m.Id}.png";
+            string desenho = $"{PastaMicro}{m.Id}.png";
+            string caminho = ResourceLoader.Exists(icone) ? icone : (ResourceLoader.Exists(desenho) ? desenho : null);
+
+            _iconeMicro.Texture = caminho != null ? GD.Load<Texture2D>(caminho) : null;
+            _iconeMicro.Visible = caminho != null;
+        }
+
         private void PararTremor()
         {
             if (_tremor != null && _tremor.IsValid()) _tremor.Kill();
@@ -187,6 +203,7 @@ namespace MissaoBios.scripts.UI
 
         private void MostrarCurado()
         {
+            if (_iconeMicro != null) _iconeMicro.Visible = false;
             PararTremor();
 
             string caminho = $"{PastaArte}paciente{_paciente.Posicao}.png";

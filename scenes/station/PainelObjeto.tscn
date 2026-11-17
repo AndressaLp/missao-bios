@@ -2,14 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bjw2yatqpfoaa" path="res://scripts/Interaction/PainelCentralInteract.cs" id="1_4ppni"]
 [ext_resource type="FontFile" uid="uid://14s82wljwp27" path="res://assets/fonts/Jersey10-Regular.ttf" id="2_x8lxy"]
+[ext_resource type="Texture2D" uid="uid://cg02wnsydbc46" path="res://assets/art/environments/estacao_geral/painel.png" id="2_yxx6c"]
 
-[sub_resource type="Gradient" id="Gradient_lg3a7"]
-offsets = PackedFloat32Array(0.8852041)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_4ppni"]
-gradient = SubResource("Gradient_lg3a7")
-width = 1
+[sub_resource type="AtlasTexture" id="AtlasTexture_3oa8c"]
+atlas = ExtResource("2_yxx6c")
+region = Rect2(100, 0, 100, 50)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ppni"]
 draw_center = false
@@ -30,8 +27,7 @@ size = Vector2(100, 50)
 script = ExtResource("1_4ppni")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=104507608]
-scale = Vector2(100, 50)
-texture = SubResource("GradientTexture1D_4ppni")
+texture = SubResource("AtlasTexture_3oa8c")
 
 [node name="BarraProgresso" type="ProgressBar" parent="." unique_id=619925801]
 anchors_preset = 8
@@ -50,7 +46,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_4ppni")
 show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=832601245]
-visible = false
+position = Vector2(0, 35)
 shape = SubResource("RectangleShape2D_4ppni")
 
 [node name="Label" type="Label" parent="." unique_id=1823419955]

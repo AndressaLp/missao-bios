@@ -56,6 +56,8 @@ namespace MissaoBios.scripts.UI
 
         public void Abrir()
         {
+            var dm = GetNodeOrNull<DialogueManager>("/root/DialogueManager");
+            if (dm != null && dm.EmDialogo) return; // não pausa no meio de uma conversa
             Visible = true;
             _painelPausa.Visible = true;
             _painelComoJogar.Visible = false;
@@ -65,6 +67,7 @@ namespace MissaoBios.scripts.UI
         public void AbrirComoJogarDireto()
         {
             Abrir();
+            if (!Visible) return;
             AbrirComoJogar();
         }
 

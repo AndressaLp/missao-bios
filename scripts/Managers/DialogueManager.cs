@@ -3,42 +3,55 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using MissaoBios.scripts.Managers;
 
 namespace MissaoBios.scripts.Managers
 {
     public partial class DialogueManager : Node
     {
+        private Label _labelNomeJogador;
         [Signal] public delegate void FalaAtualizadaEventHandler(string texto);
         [Signal] public delegate void DialogoEncerradoEventHandler();
 
+        public override void _Ready()
+        {
+            _labelNomeJogador = GetNode<Label>("LabelNomeJogador");
+            var saveManager = GetNodeOrNull<SaveManager>("/root/SaveManager");
+            if (saveManager?.PerfilAtivo != null)
+            {
+                string nomeJogador = saveManager.PerfilAtivo.Nome;
+                _labelNomeJogador.Text = nomeJogador;
+                _dialogos["kael_hangar"][0] = _dialogos["kael_hangar"][0].Replace("{nome}", nomeJogador);
+            }
+        }
         private readonly Dictionary<string, List<string>> _dialogos = new()
         {
             ["kael_hangar"] = new List<string>
             {
-                "Você deve ser o aprendiz que chegou agora! Que bom te ver por aqui.",
+                "Você deve ser o aprendiz {nome}! Que bom te ver por aqui.",
                 "As coisas andam complicadas na Estação Bios...",
-                "Encontramos microrganismos desconhecidos nas amostras do planeta Vitta. Eles contaminaram parte da estação, e alguns colegas ficaram doentes.",
-                "Preciso da sua ajuda pra investigar tudo e colocar a estação de volta no ar.",
-                "Vá até a sala logo ali na frente, é o Painel Central da estação. Te encontro lá.",
+                "Encontramos microrganismos desconhecidos nas amostras do planeta Vitta.",
+                "Eles contaminaram parte da estação, e alguns colegas ficaram doentes.",
+                "Preciso da sua ajuda pra investigar e salvar todo mundo.",
+                "Vá até o Painel Central da estação, na sala logo à frente. Te encontro lá.",
             },
             ["kael_painel"] = new List<string>
             {
-                "Chegou rapidinho! Aqui é o Painel Central da estação.",
-                "Uma coisa importante antes de começarmos: aqui, errar não é problema.",
-                "Se você tentar algo e não der certo, eu vou te explicar o porquê e você pode tentar de novo, quantas vezes precisar.",
+                "Chegou rápido! Este é o Painel Central da estação.",
+                "Uma coisa importante antes de começarmos: Errar não tem problema, eu explico o motivo e você pode tentar de novo.",
                 "Vê aquela barra ali no painel? Ela mostra como a estação está se recuperando. Cada desafio resolvido faz ela subir um pouco.",
-                "Quando a missão terminar, esse painel também mostra um relatório com tudo que você descobriu.",
-                "Vamos começar pelo Laboratório. Observe bem cada amostra antes de decidir o que fazer com ela.",
-                "Se ficar com dúvida sobre como tudo funciona, pode voltar aqui e falar comigo de novo, tá bem?",
+                "Quando a missão terminar, o painel mostra tudo o que você descobriu.",
+                "Vamos começar pelo Laboratório. Observe bem cada amostra!",
+                "Se ficar com dúvida, volte e fale comigo.",
             },
             ["kael_lab_intro"] = new List<string>
             {
-                "Chegamos! Esse é o Laboratório, onde investigamos os microrganismos de Vitta.",
+                "Este é o Laboratório, onde estudamos os microrganismos de Vitta.",
                 "Ali na bancada tem um microscópio com 3 amostras misteriosas.",
-                "Escolha uma amostra pra observar. Você vai ver o tamanho, a cor e o formato dela.",
+                "Escolha uma amostra e leia sobre ela. Você vai ver o tamanho, a cor e o formato dela.",
                 "Depois, escolha o método que você acha que elimina esse microrganismo.",
-                "Preste atenção nas pistas, nem todo método funciona em todo microrganismo!",
-                "Pode errar sem medo, mas escolhas certas valem mais pontos. Boa sorte!",
+                "Cada um reage de um jeito. Preste atenção nas pistas!",
+                "Acertar rende mais pontos, mas pode errar sem medo. Boa sorte!",
             },
             ["kael_lab_lembrete"] = new List<string>
             {
@@ -80,12 +93,12 @@ namespace MissaoBios.scripts.Managers
             },
             ["jack_intro"] = new List<string>
             {
-                "Ah, você deve ser quem a Dra. Kael mencionou! Seja bem-vindo(a) à Enfermaria.",
+                "Você deve ser quem a Dra. Kael mencionou! Bem-vindo(a) à Enfermaria.",
                 "Aqui cuidamos dos colegas que foram contaminados pelos microrganismos.",
                 "Cada paciente tem sintomas diferentes: febre, coração acelerado, manchas na pele...",
-                "Chegue perto de cada cama e examine com atenção. Os microrganismos do Laboratório podem te dar pistas!",
-                "Depois, procure pela estação os ingredientes certos para preparar a cura.",
-                "Pode errar sem medo: o remédio vai mudar de cor ou soltar fumaça, e a gente tenta de novo.",
+                "Chegue perto de cada cama e examine com atenção.",
+                "Os microrganismos do Laboratório podem te dar pistas!",
+                "Quando terminar de examinar, venha falar comigo e eu irei te explicar o que terá que fazer",
                 "Se ficar com dúvida, é só voltar e falar comigo.",
             },
             ["jack_lembrete"] = new List<string>
@@ -98,13 +111,13 @@ namespace MissaoBios.scripts.Managers
                 "Para preparar as curas, precisamos de ingredientes. Eles estão espalhados pela estação, dentro de frascos.",
                 "Procure pelas salas. Chegue perto de um frasco para ver o que tem dentro e escolha se quer pegar.",
                 "Você só consegue carregar 3 itens por vez. Se o inventário encher, clique num item para descartá-lo.",
-                "Com os ingredientes certos, use a bancada aqui na enfermaria para misturar o remédio.",
-                "Depois é só entregar o remédio ao paciente. Se errar, a gente ajusta e tenta de novo!",
+                "Misture os ingredientes na bancada e entregue o remédio ao paciente.",
+                "Se errar, pode tentar de novo.",
             },
 
             ["jack_lembrete_cura"] = new List<string>
             {
-                "Já examinamos todos! Agora prepare as curas na bancada e leve cada remédio ao paciente certo.",
+                "Prepare as curas na bancada e leve cada remédio ao paciente certo.",
                 "Lembre-se: o remédio precisa de uma parte que combata o microrganismo e outra que alivie o sintoma.",
             },
             ["jack_conclusao"] = new List<string>
@@ -225,6 +238,18 @@ namespace MissaoBios.scripts.Managers
             EmDialogo = false;
             EmitSignal(SignalName.DialogoEncerrado);
             callback?.Invoke(sim);
+        }
+
+        [Signal] public delegate void DialogoCanceladoEventHandler();
+
+        // Limpa uma conversa em andamento sem concluir missões (usado ao voltar ao menu).
+        public void Cancelar()
+        {
+            _filaAtual.Clear();
+            _aoEscolher = null;
+            AguardandoEscolha = false;
+            EmDialogo = false;
+            EmitSignal(SignalName.DialogoCancelado);
         }
     }
 }

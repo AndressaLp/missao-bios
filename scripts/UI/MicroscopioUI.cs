@@ -136,8 +136,13 @@ namespace MissaoBios.scripts.UI
             _respondida = false;
             var dados = _puzzleManager.AmostrasAtuais[indice].Dados;
 
-            _labelNome.Text = NomesAmostras[indice];
-            _labelDescricao.Text = dados.Comportamento;
+            _labelNome.Text = $"{NomesAmostras[indice]}: como eliminar?"; // deixa claro o que o jogador precisa fazer
+            _labelDescricao.Text =
+                $"Tipo: {dados.Tipo}\n" +
+                $"Formato: {dados.Formato}\n" +
+                $"Cor: {dados.Cor}\n" +
+                $"Comportamento: {dados.Comportamento}\n" +
+                $"Ambiente: {dados.Ambiente}";
 
             string caminho = $"{PastaDesenhos}{dados.Id}.png";
             var textura = ResourceLoader.Exists(caminho) ? GD.Load<Texture2D>(caminho) : null;

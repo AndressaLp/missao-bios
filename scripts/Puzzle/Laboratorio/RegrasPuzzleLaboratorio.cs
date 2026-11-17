@@ -76,7 +76,7 @@ namespace MissaoBios.scripts.Puzzle.Laboratorio
         public static string NomeAmigavel(string metodo) => metodo switch
         {
             "calor" => "Aquecer a amostra",
-            "uv" => "Aplicar luz ultravioleta",
+            "uv" => "Aplicar luz ultravioleta(UV)",
             "quimico" => "Usar substância química",
             "filtragem" => "Filtrar a amostra",
             _ => metodo,

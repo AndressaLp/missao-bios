@@ -47,6 +47,7 @@ shape = SubResource("CircleShape2D_tpg5x")
 
 [node name="PromptInteragir" type="Label" parent="." unique_id=1058106925]
 visible = false
+z_index = 2
 offset_left = 10.0
 offset_top = -35.0
 offset_right = 26.0

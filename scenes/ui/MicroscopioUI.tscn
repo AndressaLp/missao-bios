@@ -159,6 +159,12 @@ region = Rect2(0, 0, 220, 130)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2eojn"]
 texture = SubResource("AtlasTexture_l1i7b")
 
+[sub_resource type="LabelSettings" id="LabelSettings_s3t6x"]
+line_spacing = 1.0
+font = ExtResource("2_pjx2b")
+font_size = 4
+font_color = Color(0.42745098, 0.20392157, 0.13725491, 1)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_s3t6x"]
 atlas = ExtResource("5_mug51")
 region = Rect2(0, 0, 100, 18)
@@ -354,7 +360,6 @@ text = " Fechar"
 
 [node name="TelaDescricao" type="Control" parent="Painel" unique_id=746409128]
 process_mode = 3
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -408,6 +413,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="PainelInfo" type="Panel" parent="Painel/TelaDescricao" unique_id=1675204598]
+visible = false
 layout_mode = 0
 offset_left = 7.0
 offset_top = 32.0
@@ -420,7 +426,7 @@ clip_contents = true
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 7.0
+offset_left = 6.0
 offset_top = 3.0
 offset_right = -5.0
 offset_bottom = 13.0
@@ -437,15 +443,16 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 7.0
+offset_left = 6.0
 offset_top = -57.0
-offset_right = -7.0
-offset_bottom = -6.0
+offset_right = -5.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.42745098, 0.20392157, 0.13725491, 1)
 theme_override_fonts/font = ExtResource("2_pjx2b")
-theme_override_font_sizes/font_size = 5
+theme_override_font_sizes/font_size = 4
+label_settings = SubResource("LabelSettings_s3t6x")
 autowrap_mode = 3
 
 [node name="BotaoOpcao1" type="Button" parent="Painel/TelaDescricao" unique_id=184180841]

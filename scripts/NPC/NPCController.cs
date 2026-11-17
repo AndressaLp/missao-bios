@@ -22,6 +22,7 @@ namespace MissaoBios.scripts.NPC
             {
                 QueueFree();
             }
+            CorpoSolido.Garantir(this);
         }
 
         public override void Interagir()

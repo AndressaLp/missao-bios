@@ -2,9 +2,11 @@ using System;
 using Godot;
 using MissaoBios.scripts.Interaction;
 using MissaoBios.scripts.Managers;
+using MissaoBios.scripts.NPC;
 
 public partial class NPCKaelLaboratorio : Interactable
 {
+    public override void _Ready() => CorpoSolido.Garantir(this);
     public override void Interagir()
     {
         var pm = GetNode<PuzzleManager>("/root/PuzzleManager");

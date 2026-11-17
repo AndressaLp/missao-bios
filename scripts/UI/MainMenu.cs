@@ -60,6 +60,8 @@ namespace MissaoBios.scripts.UI
             _painelComoJogar = GetNode<Panel>("PainelComoJogar");
             GetNode<Button>("PainelComoJogar/BotaoFecharComoJogar").Pressed += () => EsconderModal(_painelComoJogar);
 
+            GetNodeOrNull<DialogueManager>("/root/DialogueManager")?.Cancelar();
+
             AtualizarBotaoContinuar();
         }
 

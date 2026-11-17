@@ -37,6 +37,7 @@ namespace MissaoBios.scripts.UI
             _dialogueManager.FalaAtualizada += OnFalaAtualizada;
             _dialogueManager.EscolhaSolicitada += OnEscolhaSolicitada;
             _dialogueManager.DialogoEncerrado += OnDialogoEncerrado;
+            _dialogueManager.DialogoCancelado += OnDialogoEncerrado;
         }
 
         public override void _UnhandledInput(InputEvent @event)

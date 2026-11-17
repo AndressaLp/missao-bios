@@ -10,6 +10,7 @@ namespace MissaoBios.scripts.NPC
 {
     public partial class NPCJackEnfermaria : Interactable
     {
+        public override void _Ready() => CorpoSolido.Garantir(this);
         public override void Interagir()
         {
             var pm = GetNode<PuzzleManager>("/root/PuzzleManager");

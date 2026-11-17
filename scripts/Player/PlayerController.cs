@@ -10,7 +10,7 @@ namespace MissaoBios.scripts.Player
 {
     public partial class PlayerController : CharacterBody2D
     {
-        [Export] public float Speed = 75f; // pixels/segundo
+        [Export] public float Speed = 85f; // pixels/segundo
         [Export] public SpriteFrames FramesMenino;
         [Export] public SpriteFrames FramesMenina;
 
@@ -20,9 +20,11 @@ namespace MissaoBios.scripts.Player
         private DialogueManager _dialogueManager;
         private Vector2 _ultimaDirecao = Vector2.Down;
         private readonly List<Interactable> _proximos = new();
+        private int _verificacoesDeDesencaixe = 3;
 
         public override void _Ready()
         {
+            MotionMode = MotionModeEnum.Floating; // jogo de cima: sem "chão" nem "teto" de plataforma
             _sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 
             _promptInteragir = GetNode<Label>("PromptInteragir");
@@ -48,6 +50,12 @@ namespace MissaoBios.scripts.Player
 
         public override void _PhysicsProcess(double delta)
         {
+            if (_verificacoesDeDesencaixe > 0)
+            {
+                _verificacoesDeDesencaixe--;
+                SairDeCimaDeObjetos();
+            }
+
             AtualizarInteragivelProximo();
             
             bool emDialogo = _dialogueManager != null && _dialogueManager.EmDialogo;
@@ -71,6 +79,28 @@ namespace MissaoBios.scripts.Player
             {
                 _interactableProximo.Interagir();
                 GetViewport().SetInputAsHandled(); // evita que esse mesmo clique também avance o diálogo
+            }
+        }
+
+        private void SairDeCimaDeObjetos()
+        {
+            if (!TestMove(GlobalTransform, Vector2.Zero, null, 0.08f, true)) return;
+
+            for (int distancia = 4; distancia <= 48; distancia += 4)
+            {
+                for (int i = 0; i < 8; i++)
+                {
+                    var direcao = Vector2.Right.Rotated(i * Mathf.Pi / 4f);
+                    var teste = GlobalTransform;
+                    teste.Origin += direcao * distancia;
+
+                    if (!TestMove(teste, Vector2.Zero, null, 0.08f, true))
+                    {
+                        GlobalPosition += direcao * distancia;
+                        GD.Print($"[Player] estava preso em um objeto; movido {distancia}px");
+                        return;
+                    }
+                }
             }
         }
 
@@ -102,7 +132,6 @@ namespace MissaoBios.scripts.Player
 
         private void OnAreaEntrouNoRaio(Area2D area)
         {
-            GD.Print($"[Player] perto de: {area.Name}"); // temporário
             if (area is Interactable i && !_proximos.Contains(i)) _proximos.Add(i);
         }
 
