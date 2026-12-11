@@ -33,6 +33,8 @@ namespace MissaoBios.scripts.UI
         private bool _respondida;
         private List<OpcaoMetodo> _opcoesAtuais = new();
 
+        private Button _botaoTablet;
+
         public override void _Ready()
         {
             Layer = 16;
@@ -71,6 +73,9 @@ namespace MissaoBios.scripts.UI
 
             _puzzleManager = GetNodeOrNull<PuzzleManager>("/root/PuzzleManager");
             _gameManager = GetNodeOrNull<GameManager>("/root/GameManager");
+
+            _botaoTablet = ObterNo<Button>("Painel/BotaoTablet");
+            if (_botaoTablet != null) _botaoTablet.Pressed += AbrirTablet;
 
             IgnorarCliquesDecorativos(this); // painéis e imagens não "roubam" o clique dos botões
         }
@@ -112,8 +117,16 @@ namespace MissaoBios.scripts.UI
 
             GetNodeOrNull<CanvasItem>("Painel")?.Show();
             MostrarSelecao();
+            AtualizarBotaoTablet();
             Visible = true;
             GetTree().Paused = true;
+        }
+
+        private void AbrirTablet() => GetNodeOrNull<TabletUI>("/root/TabletUIAutoload")?.Abrir();
+
+        private void AtualizarBotaoTablet()
+        {
+            if (_botaoTablet != null && _gameManager != null) _botaoTablet.Visible = _gameManager.TabletLiberado;
         }
 
         private void MostrarSelecao()
@@ -220,6 +233,7 @@ namespace MissaoBios.scripts.UI
             var opcao = _opcoesAtuais[indiceOpcao];
             amostra.Resolvida = true;
             amostra.Resposta = opcao.Qualidade;
+            AudioManager.Resultado(this, opcao.Qualidade);
             _gameManager.RegistrarDescoberta(amostra.Dados.Id, true, false); // a explicação revela o melhor método
 
             float pontos = RegrasPuzzleLaboratorio.PontosFinais(opcao.Qualidade, amostra.DicasUsadas);

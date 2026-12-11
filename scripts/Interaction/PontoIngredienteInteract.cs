@@ -78,6 +78,8 @@ namespace MissaoBios.scripts.Interaction
                 return;
             }
 
+            _gm.RegistrarIngredienteVisto(substancia.Id); // vai para o tablet, mesmo que o jogador não pegue
+
             string info = $"{substancia.Nome}: {substancia.Efeito.ToLower()}.";
 
             if (_gm.TemItem(substancia.Id))

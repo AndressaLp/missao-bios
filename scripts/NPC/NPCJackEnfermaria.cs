@@ -42,7 +42,6 @@ namespace MissaoBios.scripts.NPC
                 AoFinalizar(dm, () =>
                 {
                     gm.ConcluirMissao("concluir_enfermaria");
-                    if(primeiraVez) MostrarAvisoFimDaDemo(dm);
                 });
                 dm.IniciarDialogo(primeiraVez ? "jack_conclusao" : "jack_replay_conclusao");
             }
@@ -90,26 +89,6 @@ namespace MissaoBios.scripts.NPC
                 acao();
             }
             dm.DialogoEncerrado += Handler;
-        }
-
-        // Mensagem de "o jogo ainda não terminou", com duas opções.
-        private void MostrarAvisoFimDaDemo(DialogueManager dm)
-        {
-            dm.IniciarFalasComEscolha(
-                new[]
-                {
-                    "Parabéns! Você concluiu o Laboratório e a Enfermaria.",
-                    "O jogo ainda não terminou: a próxima etapa, a Purificação da Água, está em desenvolvimento.",
-                    "O que você quer fazer agora?",
-                },
-                "Sair do jogo", "Continuar",
-                sair => { if (sair) SairDoJogo(); });
-        }
-
-        private void SairDoJogo()
-        {
-            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
-            GetTree().ChangeSceneToFile("res://scenes/main/MainMenu.tscn");
         }
     }
 }

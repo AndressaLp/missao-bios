@@ -6,10 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://vt48185mn38g" path="res://assets/art/environments/enfermaria/bequer_enf.png" id="2_q2nec"]
 [ext_resource type="FontFile" uid="uid://di4blnr4h1xln" path="res://assets/fonts/SpaceMono-Regular.ttf" id="3_q2nec"]
 [ext_resource type="Texture2D" uid="uid://bukqas48hyxqu" path="res://assets/art/ui/botao_main.png" id="4_d07we"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d07we"]
-atlas = ExtResource("2_q2nec")
-region = Rect2(3, 4, 54, 66)
+[ext_resource type="Texture2D" uid="uid://qtug006hfepr" path="res://assets/art/environments/estacao_geral/tablet.png" id="7_d07we"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mun26"]
 atlas = ExtResource("2_genab")
@@ -46,6 +43,13 @@ region = Rect2(0, 36, 100, 18)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0706n"]
 texture = SubResource("AtlasTexture_cvle2")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqsiw"]
+atlas = ExtResource("4_d07we")
+region = Rect2(0, 36, 100, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xbncj"]
+texture = SubResource("AtlasTexture_dqsiw")
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_204ct"]
 atlas = ExtResource("4_d07we")
 region = Rect2(0, 18, 100, 18)
@@ -67,6 +71,13 @@ region = Rect2(0, 36, 100, 18)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d07we"]
 texture = SubResource("AtlasTexture_q2nec")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4yey"]
+atlas = ExtResource("4_d07we")
+region = Rect2(0, 36, 100, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3sto8"]
+texture = SubResource("AtlasTexture_m4yey")
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_sutdy"]
 atlas = ExtResource("4_d07we")
 region = Rect2(0, 18, 100, 18)
@@ -87,6 +98,13 @@ region = Rect2(0, 36, 100, 18)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eon24"]
 texture = SubResource("AtlasTexture_y4ost")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_du57c"]
+atlas = ExtResource("4_d07we")
+region = Rect2(0, 36, 100, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hhq4n"]
+texture = SubResource("AtlasTexture_du57c")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4oxp8"]
 atlas = ExtResource("4_d07we")
@@ -116,6 +134,39 @@ region = Rect2(0, 18, 100, 18)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3a5sq"]
 texture = SubResource("AtlasTexture_ol47y")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d07we"]
+bg_color = Color(0.7137255, 0.7254902, 0.79607844, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d07we"]
+atlas = ExtResource("2_q2nec")
+region = Rect2(3, 4, 54, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_840jj"]
+atlas = ExtResource("7_d07we")
+region = Rect2(1, 1, 34, 21)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ol47y"]
+texture = SubResource("AtlasTexture_840jj")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a5sq"]
+atlas = ExtResource("7_d07we")
+region = Rect2(0, 23, 36, 23)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dqsiw"]
+texture = SubResource("AtlasTexture_3a5sq")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbncj"]
+atlas = ExtResource("7_d07we")
+region = Rect2(1, 24, 34, 21)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m4yey"]
+texture = SubResource("AtlasTexture_xbncj")
+
 [node name="BancadaUI" type="CanvasLayer" unique_id=1859649151]
 script = ExtResource("1_genab")
 
@@ -135,20 +186,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="Bequer" type="TextureRect" parent="Control" unique_id=1228081901]
-layout_mode = 0
-offset_left = 147.0
-offset_top = 35.0
-offset_right = 297.0
-offset_bottom = 145.0
-texture = SubResource("AtlasTexture_d07we")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Fumaca" type="CPUParticles2D" parent="Control/Bequer" unique_id=481858000]
-emitting = false
-one_shot = true
 
 [node name="BotaoVoltar" type="Button" parent="Control" unique_id=421766363]
 layout_mode = 0
@@ -181,6 +218,7 @@ theme_override_fonts/font = ExtResource("3_q2nec")
 theme_override_font_sizes/font_size = 5
 theme_override_styles/normal = SubResource("StyleBoxTexture_4oxp8")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_0706n")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_xbncj")
 theme_override_styles/hover = SubResource("StyleBoxTexture_m3i6h")
 toggle_mode = true
 
@@ -198,6 +236,7 @@ theme_override_fonts/font = ExtResource("3_q2nec")
 theme_override_font_sizes/font_size = 5
 theme_override_styles/normal = SubResource("StyleBoxTexture_genab")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_d07we")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_3sto8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_pfeph")
 toggle_mode = true
 
@@ -215,6 +254,7 @@ theme_override_fonts/font = ExtResource("3_q2nec")
 theme_override_font_sizes/font_size = 5
 theme_override_styles/normal = SubResource("StyleBoxTexture_tucy2")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_eon24")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_hhq4n")
 theme_override_styles/hover = SubResource("StyleBoxTexture_cvle2")
 toggle_mode = true
 
@@ -235,10 +275,32 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_840jj")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3a5sq")
 text = "Misturar"
 
+[node name="FundoLente" type="Panel" parent="Control" unique_id=1001316794]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 25.0
+offset_right = 285.0
+offset_bottom = 155.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d07we")
+
+[node name="Bequer" type="TextureRect" parent="Control/FundoLente" unique_id=1228081901]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 120.0
+texture = SubResource("AtlasTexture_d07we")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fumaca" type="CPUParticles2D" parent="Control/FundoLente/Bequer" unique_id=481858000]
+emitting = false
+one_shot = true
+
 [node name="PainelJack" type="Panel" parent="Control" unique_id=15867914]
 layout_mode = 0
 offset_left = 129.0
-offset_top = 151.0
+offset_top = 141.0
 offset_right = 313.0
 offset_bottom = 171.0
 
@@ -258,3 +320,20 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_q2nec")
 theme_override_font_sizes/font_size = 5
 autowrap_mode = 3
+
+[node name="BotaoTablet" type="Button" parent="Control" unique_id=2019907128]
+custom_minimum_size = Vector2(26, 18.5)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -31.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 23.5
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ol47y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dqsiw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_m4yey")
+icon_alignment = 1
+expand_icon = true

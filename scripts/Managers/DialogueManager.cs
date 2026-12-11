@@ -16,13 +16,6 @@ namespace MissaoBios.scripts.Managers
         public override void _Ready()
         {
             _labelNomeJogador = GetNode<Label>("LabelNomeJogador");
-            var saveManager = GetNodeOrNull<SaveManager>("/root/SaveManager");
-            if (saveManager?.PerfilAtivo != null)
-            {
-                string nomeJogador = saveManager.PerfilAtivo.Nome;
-                _labelNomeJogador.Text = nomeJogador;
-                _dialogos["kael_hangar"][0] = _dialogos["kael_hangar"][0].Replace("{nome}", nomeJogador);
-            }
         }
         private readonly Dictionary<string, List<string>> _dialogos = new()
         {
@@ -38,9 +31,13 @@ namespace MissaoBios.scripts.Managers
             ["kael_painel"] = new List<string>
             {
                 "Chegou rápido! Este é o Painel Central da estação.",
-                "Uma coisa importante antes de começarmos: Errar não tem problema, eu explico o motivo e você pode tentar de novo.",
+                "Aqui, errar não tem problema: eu explico o motivo e você pode tentar de novo.",
                 "Vê aquela barra ali no painel? Ela mostra como a estação está se recuperando. Cada desafio resolvido faz ela subir um pouco.",
-                "Quando a missão terminar, o painel mostra tudo o que você descobriu.",
+                "Quando a missão terminar, o painel mostra o relatório final.",
+                "@evento:tablet",
+                "Agora uma coisa importante: este é o seu tablet de pesquisa!",
+                "Ele explica o que são microrganismos e palavras difíceis.",
+                "E guarda tudo o que você descobrir. Abra pelo botão na tela ou clique [T]",
                 "Vamos começar pelo Laboratório. Observe bem cada amostra!",
                 "Se ficar com dúvida, volte e fale comigo.",
             },
@@ -51,6 +48,7 @@ namespace MissaoBios.scripts.Managers
                 "Escolha uma amostra e leia sobre ela. Você vai ver o tamanho, a cor e o formato dela.",
                 "Depois, escolha o método que você acha que elimina esse microrganismo.",
                 "Cada um reage de um jeito. Preste atenção nas pistas!",
+                "Quer estudar antes? Abra o tablet: ele explica cada método.",
                 "Acertar rende mais pontos, mas pode errar sem medo. Boa sorte!",
             },
             ["kael_lab_lembrete"] = new List<string>
@@ -97,6 +95,7 @@ namespace MissaoBios.scripts.Managers
                 "Aqui cuidamos dos colegas que foram contaminados pelos microrganismos.",
                 "Cada paciente tem sintomas diferentes: febre, coração acelerado, manchas na pele...",
                 "Chegue perto de cada cama e examine com atenção.",
+                "O tablet guarda os sintomas de cada paciente. É só consultar!",
                 "Os microrganismos do Laboratório podem te dar pistas!",
                 "Quando terminar de examinar, venha falar comigo e eu irei te explicar o que terá que fazer",
                 "Se ficar com dúvida, é só voltar e falar comigo.",
@@ -109,6 +108,7 @@ namespace MissaoBios.scripts.Managers
             {
                 "Muito bem! Agora você já sabe do que cada paciente precisa.",
                 "Para preparar as curas, precisamos de ingredientes. Eles estão espalhados pela estação, dentro de frascos.",
+                "O tablet guarda informações de cada ingrediente que você encontrar.",
                 "Procure pelas salas. Chegue perto de um frasco para ver o que tem dentro e escolha se quer pegar.",
                 "Você só consegue carregar 3 itens por vez. Se o inventário encher, clique num item para descartá-lo.",
                 "Misture os ingredientes na bancada e entregue o remédio ao paciente.",
@@ -123,8 +123,9 @@ namespace MissaoBios.scripts.Managers
             ["jack_conclusao"] = new List<string>
             {
                 "Todos os pacientes foram curados! Excelente trabalho.",
-                "Os cientistas já estão voltando aos seus postos, e os sistemas da estação estão voltando a funcionar.",
-                "Confira o progresso no Painel Central.",
+                "Os cientistas já estão voltando aos seus postos, e alguns sistemas da estação estão voltando a funcionar.",
+                "Vou registrar seu progresso no Painel Central.",
+                "Agora procure pelo Ryan, ele precisa da sua ajuda com a água da estação.",
             },
             ["jack_pergunta_repetir"] = new List<string>
             {
@@ -147,6 +148,54 @@ namespace MissaoBios.scripts.Managers
             ["jack_replay_conclusao"] = new List<string>
             {
                 "Você curou os novos pacientes! Atualizei sua pontuação no Painel Central.",
+            },
+            ["porta_agua_trancada"] = new List<string>
+            {
+                "A Sala da Água ainda está fechada.",
+                "Cure todos os pacientes da Enfermaria primeiro!",
+            },
+            ["ryan_intro"] = new List<string>
+            {
+                "Oi! Você deve ser quem curou os pacientes. Que bom te ver!",
+                "Aqui cuidamos da água da estação. Ela também foi contaminada.",
+                "Sem água limpa, a estação não volta a funcionar.",
+                "Na estação de tratamento há 3 amostras de água. Cada uma tem um problema diferente.",
+                "Leia o relatório do scanner e depois escolha como purificar a água.",
+                "Utilize o tablet para estudar os microrganismos e os métodos de purificação.",
+                "Se ficar com dúvida, é só voltar e falar comigo.",
+            },
+            ["ryan_lembrete"] = new List<string>
+            {
+                "Analise as 3 amostras de água na estação de tratamento.",
+                "Lembre: o mais difícil de tirar vem primeiro. Estou aqui se precisar!",
+            },
+            ["ryan_conclusao"] = new List<string>
+            {
+                "Você purificou todas as amostras! A água da estação está limpa.",
+                "Os sistemas estão voltando a funcionar.",
+                "Agora vá ao Painel Central para receber o relatório final da sua missão.",
+            },
+            ["ryan_pergunta_repetir"] = new List<string>
+            {
+                "Você já purificou toda a água!",
+                "Quer analisar novas amostras e tentar de novo?",
+            },
+            ["ryan_replay_inicio"] = new List<string>
+            {
+                "Ótimo! Chegaram novas amostras de água.",
+                "Leia o relatório do scanner com atenção!",
+            },
+            ["ryan_replay_nao"] = new List<string>
+            {
+                "Tudo bem! Se quiser tentar de novo, é só falar comigo.",
+            },
+            ["ryan_replay_lembrete"] = new List<string>
+            {
+                "As novas amostras já estão na estação de tratamento. Boa sorte!",
+            },
+            ["ryan_replay_conclusao"] = new List<string>
+            {
+                "Você purificou as novas amostras! Atualizei sua pontuação no Painel Central.",
             },
         };
 
@@ -211,6 +260,12 @@ namespace MissaoBios.scripts.Managers
         {
             if (AguardandoEscolha) return; // espera o clique num dos botões
 
+            while (_filaAtual.Count > 0 && _filaAtual.Peek().StartsWith("@evento:"))
+            {
+                string evento = _filaAtual.Dequeue().Substring("@evento:".Length);
+                GetNodeOrNull<GameManager>("/root/GameManager")?.ProcessarEvento(evento);
+            }
+
             if (_filaAtual.Count == 0)
             {
                 if (_aoEscolher != null)
@@ -225,7 +280,11 @@ namespace MissaoBios.scripts.Managers
                 return;
             }
 
-            EmitSignal(SignalName.FalaAtualizada, _filaAtual.Dequeue());
+            string nomeJogador = GetNodeOrNull<SaveManager>("/root/SaveManager")?.PerfilAtivo?.Nome ?? "Aprendiz";
+            if (_labelNomeJogador != null) _labelNomeJogador.Text = nomeJogador;
+            
+            string falaAtual = _filaAtual.Dequeue().Replace("{nome}", nomeJogador);
+            EmitSignal(SignalName.FalaAtualizada, falaAtual);
         }
 
         public void Escolher(bool sim)

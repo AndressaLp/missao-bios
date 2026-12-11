@@ -24,6 +24,7 @@ namespace MissaoBios.scripts.UI
 		private Tween _efeito;
 		private Vector2 _posicaoOriginal;
 		private Vector2 _escalaOriginal = Vector2.One;
+		private Button _botaoTablet;
 
 		public override void _Ready()
 		{
@@ -31,7 +32,7 @@ namespace MissaoBios.scripts.UI
 			ProcessMode = ProcessModeEnum.Always; // funciona com o jogo pausado
 			Visible = false;
 
-			_bequer = ObterNo<TextureRect>("Control/Bequer");
+			_bequer = ObterNo<TextureRect>("Control/FundoLente/Bequer");
 			_fumaca = GetNodeOrNull<CpuParticles2D>("Control/Bequer/Fumaca"); // opcional
 			_labelJack = ObterNo<Label>("Control/PainelJack/LabelJack");
 
@@ -58,6 +59,9 @@ namespace MissaoBios.scripts.UI
 
 			_puzzleManager = GetNodeOrNull<PuzzleManager>("/root/PuzzleManager");
 			_gameManager = GetNodeOrNull<GameManager>("/root/GameManager");
+
+			_botaoTablet = ObterNo<Button>("Control/BotaoTablet");
+			if (_botaoTablet != null) _botaoTablet.Pressed += AbrirTablet;
 
 			IgnorarCliquesDecorativos(this);
 		}
@@ -90,8 +94,16 @@ namespace MissaoBios.scripts.UI
 		{
 			AtualizarBotoes();
 			Mensagem(TextoInicial);
+			AtualizarBotaoTablet();
 			Visible = true;
 			GetTree().Paused = true;
+		}
+
+		private void AbrirTablet() => GetNodeOrNull<TabletUI>("/root/TabletUIAutoload")?.Abrir();
+
+		private void AtualizarBotaoTablet()
+		{
+    		if (_botaoTablet != null && _gameManager != null) _botaoTablet.Visible = _gameManager.TabletLiberado;
 		}
 
 		private void Fechar()
@@ -169,6 +181,7 @@ namespace MissaoBios.scripts.UI
 			{
 				// Mistura sem sentido: efeito engraçado, e os ingredientes continuam com o jogador.
 				Mensagem(RegrasPuzzleEnfermaria.MensagemMisturaInvalida(aEspecifica));
+				AudioManager.Tocar(this, "erro");
 				EfeitoFalha();
 				return;
 			}
@@ -182,6 +195,7 @@ namespace MissaoBios.scripts.UI
 			_gameManager.AdicionarItem(remedio);
 
 			Mensagem("Misturado! O remédio está pronto. Leve até o paciente que precisa dele.");
+			AudioManager.Tocar(this, "mistura");
 			EfeitoSucesso(RegrasPuzzleEnfermaria.CorDoItem(remedio));
 			AtualizarBotoes();
 		}

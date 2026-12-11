@@ -10,7 +10,7 @@ namespace MissaoBios.scripts.UI
 {
     public partial class PacienteUI : CanvasLayer
     {
-        private const string PastaArte = "res://assets/art/pacientes/";
+        private const string PastaArte = "res://assets/art/environments/enfermaria/";
 
         private Label _labelNome;
         private Label _labelFicha;
@@ -32,6 +32,8 @@ namespace MissaoBios.scripts.UI
         private string _mensagemJack = "";
         private const string PastaMicro = "res://assets/art/microrganismos/";
         private TextureRect _iconeMicro;
+
+        private Button _botaoTablet;
 
         public override void _Ready()
         {
@@ -63,6 +65,9 @@ namespace MissaoBios.scripts.UI
 
             _puzzleManager = GetNodeOrNull<PuzzleManager>("/root/PuzzleManager");
             _gameManager = GetNodeOrNull<GameManager>("/root/GameManager");
+
+            _botaoTablet = ObterNo<Button>("Control/BotaoTablet");
+            if (_botaoTablet != null) _botaoTablet.Pressed += AbrirTablet;
 
             IgnorarCliquesDecorativos(this);
         }
@@ -101,6 +106,7 @@ namespace MissaoBios.scripts.UI
             MostrarFicha();
             AtualizarDicas();
             AtualizarBotaoRemedio();
+            AtualizarBotaoTablet();
 
             Visible = true;
             GetTree().Paused = true;
@@ -108,11 +114,20 @@ namespace MissaoBios.scripts.UI
             if (!_paciente.Examinado)
             {
                 _paciente.Examinado = true;
+                _gameManager.RegistrarCaso(_puzzleManager.RodadasEnfermaria, _paciente.Posicao, _paciente.Dados.Id);
+                _gameManager.RegistrarDescoberta(_paciente.Dados.Id, false, false); // o exame revela o microrganismo
                 int examinados = _puzzleManager.PacientesAtuais.Count(p => p.Examinado);
                 _gameManager.DefinirTextoMissao("examinar_pacientes", $"Examine os pacientes ({examinados}/3)");
                 if (examinados >= 3) _gameManager.ConcluirMissao("examinar_pacientes");
                 GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
             }
+        }
+
+        private void AbrirTablet() => GetNodeOrNull<TabletUI>("/root/TabletUIAutoload")?.Abrir();
+
+        private void AtualizarBotaoTablet()
+        {
+            if (_botaoTablet != null && _gameManager != null) _botaoTablet.Visible = _gameManager.TabletLiberado;
         }
 
         private void MostrarFicha()
@@ -150,27 +165,15 @@ namespace MissaoBios.scripts.UI
         {
             PararTremor();
 
-            string caminho = $"{PastaArte}paciente{_paciente.Posicao}.png";
-            var textura = ResourceLoader.Exists(caminho) ? GD.Load<Texture2D>(caminho) : null;
+            bool temManchas = s.ManchaVisual != "nenhuma";
+            var textura = ObterTexturaPaciente(_paciente.Posicao, temManchas);
             _imagem.Texture = textura;
             _imagem.Visible = textura != null;
             _imagem.Modulate = s.TemperaturaC >= 38f ? new Color(1f, 0.8f, 0.8f) : Colors.White; // febre = avermelhado
 
             if (_manchas != null)
             {
-                string arteManchas = $"{PastaArte}manchas.png";
-                bool temManchas = s.ManchaVisual != "nenhuma" && ResourceLoader.Exists(arteManchas);
-                _manchas.Visible = temManchas;
-                if (temManchas)
-                {
-                    _manchas.Texture = GD.Load<Texture2D>(arteManchas);
-                    _manchas.Modulate = s.ManchaVisual switch
-                    {
-                        "roxa" => new Color(0.6f, 0.3f, 0.8f),
-                        "avermelhada" => new Color(0.9f, 0.3f, 0.3f),
-                        _ => new Color(0.9f, 0.85f, 0.3f),
-                    };
-                }
+                _manchas.Visible = false;
             }
 
             // Coração acelerado = paciente tremendo
@@ -206,12 +209,59 @@ namespace MissaoBios.scripts.UI
             if (_iconeMicro != null) _iconeMicro.Visible = false;
             PararTremor();
 
-            string caminho = $"{PastaArte}paciente{_paciente.Posicao}.png";
-            var textura = ResourceLoader.Exists(caminho) ? GD.Load<Texture2D>(caminho) : null;
+            var textura = ObterTexturaPaciente(_paciente.Posicao, false);
             _imagem.Texture = textura;
             _imagem.Visible = textura != null;
             _imagem.Modulate = Colors.White;
             if (_manchas != null) _manchas.Visible = false;
+        }
+
+        private static readonly Rect2[] RecortesNormais = new Rect2[]
+        {
+            new Rect2(238,   23, 23, 36), // Paciente 1
+            new Rect2(38, 224, 23, 35), // Paciente 2
+            new Rect2(138, 123, 23, 36)  // Paciente 3
+        };
+
+        private static readonly Rect2[] RecortesManchas = new Rect2[]
+        {
+            new Rect2(38,   32, 23, 36), // Paciente 1 com mancha
+            new Rect2(38, 132, 23, 35), // Paciente 2 com mancha
+            new Rect2(138, 32, 23, 36)  // Paciente 3 com mancha
+        };
+
+        private AtlasTexture ObterTexturaPaciente(int posicao, bool comManchas)
+        {
+            int indice = Mathf.Clamp(posicao - 1, 0, 2);
+
+            if (comManchas)
+            {
+                string caminhoManchas = $"{PastaArte}manchas.png";
+                if (ResourceLoader.Exists(caminhoManchas))
+                {
+                    var folhaManchas = GD.Load<Texture2D>(caminhoManchas);
+                    if (folhaManchas != null)
+                    {
+                        return new AtlasTexture
+                        {
+                            Atlas = folhaManchas,
+                            Region = RecortesManchas[indice]
+                        };
+                    }
+                }
+            }
+
+            string caminhoNormais = $"{PastaArte}objetos_enf.png";
+            if (!ResourceLoader.Exists(caminhoNormais)) return null;
+
+            var folhaNormais = GD.Load<Texture2D>(caminhoNormais);
+            if (folhaNormais == null) return null;
+
+            return new AtlasTexture
+            {
+                Atlas = folhaNormais,
+                Region = RecortesNormais[indice]
+            };
         }
 
         private void AtualizarBotaoRemedio()
@@ -234,6 +284,12 @@ namespace MissaoBios.scripts.UI
             _paciente.Tentativas++;
 
             var resultado = RegrasPuzzleEnfermaria.AvaliarRemedio(_paciente.Dados, remedio);
+            switch (resultado)
+            {
+                case ResultadoRemedio.Correto: AudioManager.Tocar(this, "acerto"); break;
+                case ResultadoRemedio.Errado: AudioManager.Tocar(this, "erro"); break;
+                default: AudioManager.Tocar(this, "parcial"); break;
+            }
             string nome = RegrasPuzzleEnfermaria.NomesPacientes[_paciente.Posicao - 1];
             _mensagemJack = RegrasPuzzleEnfermaria.MensagemResultado(resultado, nome);
 
@@ -243,6 +299,7 @@ namespace MissaoBios.scripts.UI
                 float pontos = RegrasPuzzleEnfermaria.PontosDaCura(falhas, _paciente.DicasUsadas);
                 _gameManager.AlterarPontuacao(pontos, "puzzle2");
                 _paciente.Curado = true;
+                _gameManager.MarcarCasoCurado(_puzzleManager.RodadasEnfermaria, _paciente.Posicao);
                 _gameManager.RegistrarDescoberta(_paciente.Dados.Id, false, true);
                 _mensagemJack += $" (+{pontos:0} pontos)";
 

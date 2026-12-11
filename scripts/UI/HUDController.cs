@@ -24,6 +24,7 @@ namespace MissaoBios.scripts.UI
         private PuzzleManager _puzzleManager;
         [Export] public Texture2D IconeFrasco; // arte do frasco é pintada com a cor de cada ingrediente
         private Label _nomeSlot;
+        private Button _botaoTablet;
 
         public override void _Ready()
         {
@@ -51,6 +52,13 @@ namespace MissaoBios.scripts.UI
                 _labelMissoes.ScrollActive = false;
             }
 
+            _botaoTablet = ObterNo<Button>("BotoesSecundarios/BotaoTablet");
+            if (_botaoTablet != null)
+                _botaoTablet.Pressed += () => GetNodeOrNull<TabletUI>("/root/TabletUIAutoload")?.Abrir();
+
+            if (_gameManager != null) _gameManager.TabletAtualizado += AtualizarTablet;
+            AtualizarTablet();
+
             ConectarBotao("BotoesSecundarios/BotaoPausa", AbrirPausa);
 
             _botaoSom = ObterNo<Button>("BotoesSecundarios/BotaoSom");
@@ -73,6 +81,8 @@ namespace MissaoBios.scripts.UI
             // O GameManager continua vivo entre salas; sem isso ele chamaria um HUD já destruído.
             if (_gameManager != null)
             _gameManager.MissoesAtualizadas -= AtualizarMissoes;
+
+            if (_gameManager != null) _gameManager.TabletAtualizado -= AtualizarTablet;
             
             if (_gameManager != null)
             {
@@ -95,6 +105,12 @@ namespace MissaoBios.scripts.UI
         {
             var botao = ObterNo<Button>(caminho);
             if (botao != null) botao.Pressed += acao;
+        }
+
+        private void AtualizarTablet()
+        {
+            if (!IsInstanceValid(this)) return;
+            if (_botaoTablet != null && _gameManager != null) _botaoTablet.Visible = _gameManager.TabletLiberado;
         }
 
         public void AtualizarMissoes()

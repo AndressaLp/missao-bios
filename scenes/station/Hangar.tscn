@@ -99,7 +99,7 @@ tile_map_data = PackedByteArray("AABGAP7/AAAAAAAAAAD6//7/AAAAAAAAAAAMAPX/AAAAAAE
 tile_set = SubResource("TileSet_bege6")
 
 [node name="TileMapItems" type="TileMapLayer" parent="." unique_id=1739982014]
-tile_map_data = PackedByteArray("AAABAP3/AAAAAAIAAAAGAP3/AAAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAABAP3/AAAAAAIAAAAGAP3/AAAAAAIAAAABAAkAAAAAAAIAAAAGAAkAAAAAAAIAAAA=")
 tile_set = SubResource("TileSet_jvyh7")
 
 [node name="ParedeTopo" type="StaticBody2D" parent="." unique_id=1592437376]
@@ -112,7 +112,7 @@ debug_color = Color(0.069299996, 0.99, 0.14602493, 1)
 
 [node name="ParedeBase" type="StaticBody2D" parent="." unique_id=613850912]
 visible = false
-position = Vector2(162, 335)
+position = Vector2(162, 314)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeBase" unique_id=728429216]
 shape = SubResource("RectangleShape2D_3huty")
@@ -207,7 +207,7 @@ shape = SubResource("RectangleShape2D_63vxp")
 debug_color = Color(0.069299996, 0.99, 0.14602493, 1)
 
 [node name="Door" parent="." unique_id=860997374 instance=ExtResource("6_3huty")]
-z_index = 0
+z_index = 1
 position = Vector2(162, -195)
 TexturaAberta = SubResource("AtlasTexture_cm1y0")
 CenaDestino = "uid://fdmt2vcugv4y"
@@ -234,6 +234,14 @@ PontoDeEntradaId = "SpawnPortaLeste"
 ExigePuzzle1Concluido = true
 DialogoTrancada = "porta_enfermaria_trancada"
 
+[node name="Door4" parent="." unique_id=335733416 instance=ExtResource("6_3huty")]
+position = Vector2(162, 291)
+CenaDestino = "uid://bgt6d8mla512l"
+PontoDeEntradaId = "SpawnPortaNorte"
+ExigePuzzle1Concluido = true
+DialogoTrancada = "porta_agua_trancada"
+ExigePuzzle2Concluido = true
+
 [node name="SpawnPortaNorte" type="Marker2D" parent="." unique_id=324094100]
 position = Vector2(162, -122)
 
@@ -243,8 +251,12 @@ position = Vector2(340, 73)
 [node name="SpawnPortaOeste" type="Marker2D" parent="." unique_id=1313306000]
 position = Vector2(-16, 73)
 
+[node name="SpawnPortaSul" type="Marker2D" parent="." unique_id=1809279032]
+position = Vector2(162, 230)
+
 [node name="PontoIngrediente" parent="." unique_id=730393683 instance=ExtResource("11_xg281")]
-position = Vector2(41, 195)
+z_index = -1
+position = Vector2(70, 196)
 PontoId = "hangar_1"
 
 [node name="PontoIngrediente2" parent="." unique_id=339680872 instance=ExtResource("11_xg281")]

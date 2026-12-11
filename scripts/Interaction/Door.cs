@@ -14,6 +14,7 @@ namespace MissaoBios.scripts.Interaction
         [Export] public string PontoDeEntradaId = "";
         [Export] public bool ExigePuzzle1Concluido = false;
         [Export] public string DialogoTrancada = "";
+        [Export] public bool ExigePuzzle2Concluido = false;
 
         private Sprite2D _sprite;
         private bool _abrindo;
@@ -29,7 +30,10 @@ namespace MissaoBios.scripts.Interaction
             
             var gameManager = GetNode<GameManager>("/root/GameManager");
 
-            if (ExigePuzzle1Concluido && !gameManager.Puzzle1Concluido)
+            bool trancada = (ExigePuzzle1Concluido && !gameManager.Puzzle1Concluido)
+                         || (ExigePuzzle2Concluido && !gameManager.Puzzle2Concluido);
+
+            if (trancada)
             {
                 if (!string.IsNullOrEmpty(DialogoTrancada))
                     GetNode<DialogueManager>("/root/DialogueManager").IniciarDialogo(DialogoTrancada);
@@ -48,6 +52,8 @@ namespace MissaoBios.scripts.Interaction
                     gameManager.ProximoPontoEntrada = PontoDeEntradaId;
                 }
 
+                AudioManager.Tocar(this, "porta");
+                
                 await ToSignal(GetTree().CreateTimer(0.2f), SceneTreeTimer.SignalName.Timeout);
                 GetTree().ChangeSceneToFile(CenaDestino);
             }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Text.Json;
 
 namespace MissaoBios.scripts.Puzzle.Laboratorio
 {
@@ -40,6 +41,7 @@ namespace MissaoBios.scripts.Puzzle.Laboratorio
     {
         public List<Microrganismo> Microrganismos { get; set; }
         public List<Substancia> SubstanciasCura { get; set; }
+        public List<AmostraAgua> AguaContaminada { get; set; }
     }
 
     public class AmostraEmJogo
@@ -59,5 +61,46 @@ namespace MissaoBios.scripts.Puzzle.Laboratorio
         public bool Curado;
         public int DicasUsadas;
         public int Tentativas;         // usado nas próximas rodadas
+    }
+
+    public class AmostraAgua
+    {
+        public string Id { get; set; }
+        public string Nome { get; set; }
+        public string Descricao { get; set; } = "";
+        public string Cor { get; set; } = "#9ec9e8";
+        public string Sujeira { get; set; } = "nenhuma"; // pesada, fina ou nenhuma
+        public bool Dissolvido { get; set; }
+        public JsonElement MicrorganismoContaminante { get; set; } // nulo, um id, uma lista de ids ou "desconhecido"
+        public string MetodoCorreto { get; set; }
+
+        public bool Desconhecido =>
+            MicrorganismoContaminante.ValueKind == JsonValueKind.String
+            && MicrorganismoContaminante.GetString() == "desconhecido";
+
+        public List<string> Contaminantes()
+        {
+            var lista = new List<string>();
+            switch (MicrorganismoContaminante.ValueKind)
+            {
+                case JsonValueKind.String:
+                    string valor = MicrorganismoContaminante.GetString();
+                    if (!string.IsNullOrEmpty(valor) && valor != "desconhecido") lista.Add(valor);
+                    break;
+                case JsonValueKind.Array:
+                    foreach (var item in MicrorganismoContaminante.EnumerateArray())
+                        if (item.ValueKind == JsonValueKind.String) lista.Add(item.GetString());
+                    break;
+            }
+            return lista;
+        }
+    }
+
+    public class AguaEmJogo
+    {
+        public AmostraAgua Dados;
+        public bool Resolvida;
+        public QualidadeResposta? Resposta;
+        public int DicasUsadas;
     }
 }

@@ -53,6 +53,8 @@ namespace MissaoBios.scripts.UI
 
         private void OnFalaAtualizada(string texto)
         {
+            AudioManager.Tocar(this, "dialogo");
+            
             Visible = true;
             if (_escolhas != null) _escolhas.Visible = false;
             if (_labelTexto != null) _labelTexto.Text = texto;

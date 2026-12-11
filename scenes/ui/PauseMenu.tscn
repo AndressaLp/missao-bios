@@ -269,6 +269,7 @@ theme_override_font_sizes/bold_font_size = 8
 bbcode_enabled = true
 text = "Use [b]WASD[/b] ou as [b]setas[/b] para andar.
 Aperte [b]E[/b] para falar e interagir.
+Aperte [b]T[/b] para usar o tablet.
 Explore a estação e ajude a resolver os problemas!"
 horizontal_alignment = 1
 vertical_alignment = 1
