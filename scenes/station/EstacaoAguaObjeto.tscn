@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b706dc3pe0c8j"]
+
+[ext_resource type="Script" uid="uid://b3tpj5h208kjc" path="res://scripts/Interaction/EstacaoAguaInteract.cs" id="1_v32hu"]
+[ext_resource type="Texture2D" uid="uid://vt48185mn38g" path="res://assets/art/environments/enfermaria/bequer_enf.png" id="2_x553m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48ee6"]
+atlas = ExtResource("2_x553m")
+region = Rect2(70, 29, 12, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x553m"]
+
+[node name="EstacaoAguaObjeto" type="Area2D" unique_id=1734155578]
+script = ExtResource("1_v32hu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=251173744]
+z_index = 2
+texture = SubResource("AtlasTexture_48ee6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1706229484]
+shape = SubResource("RectangleShape2D_x553m")

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cn16i7t51ubpa"]
+
+[ext_resource type="Script" uid="uid://doyxah0nvlqm2" path="res://scripts/NPC/NPCRyanAgua.cs" id="1_qfogx"]
+[ext_resource type="Texture2D" uid="uid://cv7qn5plwbnjt" path="res://assets/art/characters/npc.png" id="2_72cae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72cae"]
+atlas = ExtResource("2_72cae")
+region = Rect2(0, 100, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5aup"]
+atlas = ExtResource("2_72cae")
+region = Rect2(50, 100, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tcgxc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72cae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5aup")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uevog"]
+size = Vector2(28, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywlsm"]
+size = Vector2(23, 16)
+
+[node name="NPCRyan" type="Area2D" unique_id=990429205]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_qfogx")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=115683397]
+sprite_frames = SubResource("SpriteFrames_tcgxc")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.8972528
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1195476911]
+position = Vector2(-0.5, 9)
+shape = SubResource("RectangleShape2D_uevog")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1419391663]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=619236467]
+position = Vector2(-0.5, 13)
+shape = SubResource("RectangleShape2D_ywlsm")
