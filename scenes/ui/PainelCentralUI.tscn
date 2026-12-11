@@ -2,7 +2,50 @@
 
 [ext_resource type="Script" uid="uid://dqg0dkohkdgto" path="res://scripts/UI/PainelCentralUI.cs" id="1_ln63w"]
 [ext_resource type="FontFile" uid="uid://14s82wljwp27" path="res://assets/fonts/Jersey10-Regular.ttf" id="1_mkivt"]
+[ext_resource type="Texture2D" uid="uid://cwi0mtl5k1xcd" path="res://assets/art/ui/painel_tablet.png" id="2_hn10b"]
 [ext_resource type="FontFile" uid="uid://di4blnr4h1xln" path="res://assets/fonts/SpaceMono-Regular.ttf" id="2_ln63w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3noh3"]
+atlas = ExtResource("2_hn10b")
+region = Rect2(0, 0, 220, 130)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_408r2"]
+texture = SubResource("AtlasTexture_3noh3")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ca1xu"]
+bg_color = Color(0.023529412, 0.23529412, 0.31764707, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ptyr"]
+bg_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_up015"]
+atlas = ExtResource("2_hn10b")
+region = Rect2(90, 316, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1oto6"]
+texture = SubResource("AtlasTexture_up015")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6n40"]
+atlas = ExtResource("2_hn10b")
+region = Rect2(90, 446, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l502m"]
+texture = SubResource("AtlasTexture_d6n40")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxgek"]
+atlas = ExtResource("2_hn10b")
+region = Rect2(310, 316, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bspxh"]
+texture = SubResource("AtlasTexture_cxgek")
 
 [node name="PainelCentralUI" type="CanvasLayer" unique_id=977410622]
 process_mode = 3
@@ -21,13 +64,14 @@ offset_right = 110.0
 offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_408r2")
 
 [node name="LabelTitulo" type="Label" parent="Painel" unique_id=1723092963]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 5.0
-offset_bottom = 19.0
+offset_top = 7.0
+offset_bottom = 21.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_mkivt")
 theme_override_font_sizes/font_size = 12
@@ -39,8 +83,8 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 22.0
-offset_bottom = 34.0
+offset_top = 23.0
+offset_bottom = 35.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_ln63w")
 theme_override_font_sizes/font_size = 6
@@ -56,9 +100,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -50.0
-offset_top = -8.0
+offset_top = -1.0
 offset_right = 50.0
-offset_bottom = 2.0
+offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_ln63w")
@@ -73,33 +117,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -29.0
-offset_right = 100.0
-offset_bottom = -11.0
+offset_left = -95.0
+offset_top = -27.0
+offset_right = 95.0
+offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_mkivt")
 theme_override_font_sizes/font_size = 12
-
-[node name="LabelBancoDados" type="RichTextLabel" parent="Painel" unique_id=1218320921]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = 2.0
-offset_right = 100.0
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/normal_font = ExtResource("2_ln63w")
-theme_override_font_sizes/normal_font_size = 6
-text = "Banco de Dados:"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_ca1xu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0ptyr")
 
 [node name="LabelRelatorio" type="Label" parent="Painel" unique_id=893775029]
 layout_mode = 1
@@ -109,9 +136,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -81.0
-offset_top = 24.0
+offset_top = 15.0
 offset_right = 81.0
-offset_bottom = 36.0
+offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_ln63w")
@@ -128,12 +155,19 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -30.0
+offset_left = -19.999992
 offset_top = -25.0
-offset_right = 30.0
-offset_bottom = -5.0
+offset_right = 20.0
+offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.050980393, 0.10980392, 0.20784314, 1)
+theme_override_colors/font_pressed_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
+theme_override_colors/font_hover_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
 theme_override_fonts/font = ExtResource("1_mkivt")
 theme_override_font_sizes/font_size = 10
-text = "Fechar"
+theme_override_styles/normal = SubResource("StyleBoxTexture_1oto6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l502m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bspxh")
+text = " Fechar"

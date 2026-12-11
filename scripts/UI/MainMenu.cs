@@ -62,6 +62,8 @@ namespace MissaoBios.scripts.UI
 
             GetNodeOrNull<DialogueManager>("/root/DialogueManager")?.Cancelar();
 
+            AudioManager.Musica(this, "menu");
+
             AtualizarBotaoContinuar();
         }
 

@@ -1,0 +1,315 @@
+[gd_scene format=3 uid="uid://da13076c8rw1s"]
+
+[ext_resource type="Script" uid="uid://f8bhxsupd4k0" path="res://scripts/UI/RelatorioFinalUI.cs" id="1_bmit5"]
+[ext_resource type="Texture2D" uid="uid://cwi0mtl5k1xcd" path="res://assets/art/ui/painel_tablet.png" id="2_jthqq"]
+[ext_resource type="FontFile" uid="uid://14s82wljwp27" path="res://assets/fonts/Jersey10-Regular.ttf" id="3_fwyfv"]
+[ext_resource type="FontFile" uid="uid://di4blnr4h1xln" path="res://assets/fonts/SpaceMono-Regular.ttf" id="4_gvlg3"]
+[ext_resource type="Texture2D" uid="uid://de8hdpt5u6wcq" path="res://assets/art/ui/modal.png" id="5_mrvs5"]
+[ext_resource type="Texture2D" uid="uid://lrnu5pdelym4" path="res://assets/art/ui/botao_modal.png" id="6_ykcsm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mli1i"]
+atlas = ExtResource("2_jthqq")
+region = Rect2(0, 0, 220, 130)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u61hv"]
+texture = SubResource("AtlasTexture_mli1i")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23nuy"]
+atlas = ExtResource("2_jthqq")
+region = Rect2(90, 316, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btxby"]
+texture = SubResource("AtlasTexture_23nuy")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4heu"]
+atlas = ExtResource("2_jthqq")
+region = Rect2(90, 446, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ahuf"]
+texture = SubResource("AtlasTexture_t4heu")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40uci"]
+atlas = ExtResource("2_jthqq")
+region = Rect2(310, 316, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pcwsh"]
+texture = SubResource("AtlasTexture_40uci")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6ln2"]
+atlas = ExtResource("5_mrvs5")
+region = Rect2(0, 0, 220, 130)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tmifw"]
+texture = SubResource("AtlasTexture_t6ln2")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k61cm"]
+atlas = ExtResource("6_ykcsm")
+region = Rect2(0, 0, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knj4v"]
+texture = SubResource("AtlasTexture_k61cm")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtu4t"]
+atlas = ExtResource("6_ykcsm")
+region = Rect2(0, 36, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_in0n8"]
+texture = SubResource("AtlasTexture_qtu4t")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h42jf"]
+atlas = ExtResource("6_ykcsm")
+region = Rect2(0, 18, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f8hov"]
+texture = SubResource("AtlasTexture_h42jf")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlvvu"]
+atlas = ExtResource("6_ykcsm")
+region = Rect2(0, 0, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qww5d"]
+texture = SubResource("AtlasTexture_wlvvu")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsi8t"]
+atlas = ExtResource("6_ykcsm")
+region = Rect2(0, 36, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2n7g4"]
+texture = SubResource("AtlasTexture_jsi8t")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1thds"]
+atlas = ExtResource("6_ykcsm")
+region = Rect2(0, 18, 40, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_13d0h"]
+texture = SubResource("AtlasTexture_1thds")
+
+[node name="RelatorioFinalUI" type="CanvasLayer" unique_id=727928239]
+script = ExtResource("1_bmit5")
+
+[node name="Control" type="Control" parent="." unique_id=1422889850]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="ColorRect" parent="Control" unique_id=1358586859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="PaginaRelatorio" type="Panel" parent="Control" unique_id=826703038]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -65.0
+offset_right = 110.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_u61hv")
+
+[node name="LabelTitulo" type="Label" parent="Control/PaginaRelatorio" unique_id=606602874]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -76.0
+offset_top = 7.0
+offset_right = 76.0
+offset_bottom = 21.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_fwyfv")
+theme_override_font_sizes/font_size = 12
+text = "Relatório da Missão"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelAprendiz" type="Label" parent="Control/PaginaRelatorio" unique_id=690751915]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -93.0
+offset_top = 23.0
+offset_right = 93.0
+offset_bottom = 33.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_gvlg3")
+theme_override_font_sizes/font_size = 5
+
+[node name="LabelPontuacao" type="Label" parent="Control/PaginaRelatorio" unique_id=22574649]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -32.0
+offset_right = 93.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_gvlg3")
+theme_override_font_sizes/font_size = 5
+
+[node name="LabelClassificacao" type="Label" parent="Control/PaginaRelatorio" unique_id=1181904275]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -22.0
+offset_right = 93.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_gvlg3")
+theme_override_font_sizes/font_size = 5
+
+[node name="LabelDetalhes" type="Label" parent="Control/PaginaRelatorio" unique_id=1543665675]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -12.0
+offset_right = 93.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 2
+theme_override_fonts/font = ExtResource("4_gvlg3")
+theme_override_font_sizes/font_size = 5
+
+[node name="BotaoContinuar" type="Button" parent="Control/PaginaRelatorio" unique_id=187329189]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -25.0
+offset_right = 24.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.050980393, 0.10980392, 0.20784314, 1)
+theme_override_colors/font_focus_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
+theme_override_colors/font_pressed_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
+theme_override_colors/font_hover_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
+theme_override_fonts/font = ExtResource("3_fwyfv")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_btxby")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4ahuf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pcwsh")
+
+[node name="PaginaFim" type="Panel" parent="Control" unique_id=159753773]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -65.0
+offset_right = 110.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tmifw")
+
+[node name="LabelFim" type="Label" parent="Control/PaginaFim" unique_id=33271396]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 23.0
+offset_right = -10.0
+offset_bottom = 77.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.42745098, 0.20392157, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("4_gvlg3")
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LabelTitulo" type="Label" parent="Control/PaginaFim" unique_id=2128178043]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = -10.0
+offset_bottom = 19.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_fonts/font = ExtResource("3_fwyfv")
+theme_override_font_sizes/font_size = 12
+text = "Missão cumprida!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BotaoMenu" type="Button" parent="Control/PaginaFim" unique_id=2028061541]
+custom_minimum_size = Vector2(40, 18)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -39.0
+offset_right = 85.0
+offset_bottom = -21.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.42745098, 0.20392157, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_colors/font_hover_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_fonts/font = ExtResource("3_fwyfv")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxTexture_knj4v")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_in0n8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_f8hov")
+text = "Menu"
+
+[node name="BotaoContinuarJogo" type="Button" parent="Control/PaginaFim" unique_id=1699337738]
+custom_minimum_size = Vector2(40, 18)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -39.0
+offset_right = -45.0
+offset_bottom = -21.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.42745098, 0.20392157, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_colors/font_hover_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1882353, 0.06666667, 0.047058824, 1)
+theme_override_fonts/font = ExtResource("3_fwyfv")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxTexture_qww5d")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2n7g4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_13d0h")
+text = " Continuar"

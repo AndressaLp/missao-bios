@@ -8,13 +8,15 @@
 atlas = ExtResource("2_yxx6c")
 region = Rect2(100, 0, 100, 50)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ppni"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxx6c"]
+bg_color = Color(0.023529412, 0.23529412, 0.31764707, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3oa8c"]
+bg_color = Color(0.40392157, 0.73333335, 0.9137255, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -42,7 +44,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.105882354, 0.73333335, 0.59607846, 1)
-theme_override_styles/background = SubResource("StyleBoxFlat_4ppni")
+theme_override_styles/background = SubResource("StyleBoxFlat_yxx6c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3oa8c")
 show_percentage = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=832601245]

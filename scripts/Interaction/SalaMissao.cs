@@ -13,15 +13,17 @@ namespace MissaoBios.scripts.Interaction
 
         public override void _Ready()
         {
+            AudioManager.Musica(this, "estacao");
+
             var gm = GetNodeOrNull<GameManager>("/root/GameManager");
-        if (gm == null) return;
+            if (gm == null) return;
 
-        gm.SalaAtual = SceneFilePath;
+            gm.SalaAtual = SceneFilePath;
 
-        if (!string.IsNullOrEmpty(MissaoConcluirAoEntrar))
-            gm.ConcluirMissao(MissaoConcluirAoEntrar);
+            if (!string.IsNullOrEmpty(MissaoConcluirAoEntrar))
+                gm.ConcluirMissao(MissaoConcluirAoEntrar);
 
-        GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
+            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
         }
     }
 }

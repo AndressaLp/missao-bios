@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cg02wnsydbc46" path="res://assets/art/environments/estacao_geral/painel.png" id="5_it5oc"]
 [ext_resource type="PackedScene" uid="uid://b5770wv3gpeqm" path="res://scenes/station/Door.tscn" id="5_nb7re"]
 [ext_resource type="PackedScene" uid="uid://ck4k36p12ht1y" path="res://scenes/npc/NPCKael.tscn" id="6_it5oc"]
+[ext_resource type="Texture2D" uid="uid://cu0kel5v4ex1" path="res://assets/art/environments/laboratorio/lab_items.png" id="6_wu8q1"]
 [ext_resource type="PackedScene" uid="uid://bp7t8jf8unvuu" path="res://scenes/station/PontoIngrediente.tscn" id="10_nb7re"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gx8gt"]
@@ -69,6 +70,27 @@ tile_size = Vector2i(5, 5)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_wu8q1")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_57sak"]
+texture = ExtResource("6_wu8q1")
+texture_region_size = Vector2i(40, 40)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20, -10, 20, -10, 20.021872, 19.934822, -19.902363, 20.036612)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20, -10, 20, -10, 20.021872, 19.934822, -19.902363, 20.036612)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20, -10, 20, -10, 20.021872, 19.934822, -19.902363, 20.036612)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-13.928297, -19.264683, 13.928299, -19.398932, 16.613274, -3.0205956, 9.900841, 1.812357, 9.229595, 20.070173, -9.565216, 19.8688, -9.833714, 1.5438595, -17.08314, -1.5438614)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-13.928297, -19.264683, 13.928299, -19.398932, 16.613274, -3.0205956, 9.900841, 1.812357, 9.229595, 20.070173, -9.565216, 19.8688, -9.833714, 1.5438595, -17.08314, -1.5438614)
+1:2/0 = 0
+1:2/0/z_index = 1
+
+[sub_resource type="TileSet" id="TileSet_vv0dn"]
+tile_size = Vector2i(9, 10)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_57sak")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vh3oe"]
 size = Vector2(192, 20)
 
@@ -98,6 +120,7 @@ tile_map_data = PackedByteArray("AAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAA
 tile_set = SubResource("TileSet_57sak")
 
 [node name="TileMapParede" type="TileMapLayer" parent="." unique_id=1147070715]
+z_index = -1
 tile_map_data = PackedByteArray("AAABAP//AwAAAAAAAAACAP//AwAAAAAAAAADAP//AwAAAAAAAAAEAP//AwAAAAAAAAAFAP//AwAAAAAAAAAGAP//AwAAAAAAAAAHAP//AwAAAAAAAAAIAP//AwAAAAAAAAAJAP//AwAAAAAAAAAKAP//AwAAAAAAAAABAAAAAwABAAAAAAABAAEAAwAAAAEAAAACAAAAAwABAAAAAAACAAEAAwAAAAEAAAADAAAAAwABAAAAAAADAAEAAwAAAAEAAAAEAAAAAwABAAAAAAAEAAEAAwAAAAEAAAAFAAAAAwABAAAAAAAFAAEAAwAAAAEAAAAGAAAAAwABAAAAAAAGAAEAAwAAAAEAAAAHAAAAAwABAAAAAAAHAAEAAwAAAAEAAAAIAAAAAwABAAAAAAAIAAEAAwAAAAEAAAAJAAAAAwABAAAAAAAJAAEAAwAAAAEAAAAKAAAAAwABAAAAAAAKAAEAAwAAAAEAAAA=")
 tile_set = SubResource("TileSet_22htb")
 
@@ -109,6 +132,10 @@ tile_set = SubResource("TileSet_3h1sa")
 [node name="TileMapPainel" type="TileMapLayer" parent="." unique_id=1916740407]
 tile_map_data = PackedByteArray("AAAkAAwAAAABAAEAAAAsAAwAAAAAAAIAAAAqAAgAAAABAAMAAAAgAAkAAAAAAAQAAAAUAAwAAAAAAAEAAAAWAAgAAAAAAAMAAAAcAAwAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_g5ge3")
+
+[node name="TileMapItems" type="TileMapLayer" parent="." unique_id=1353369434]
+tile_map_data = PackedByteArray("AAAdABAAAAAAAAIAAAAGABAAAAAAAAIAAAA=")
+tile_set = SubResource("TileSet_vv0dn")
 
 [node name="ParedeEsquerda" type="StaticBody2D" parent="." unique_id=475744167]
 visible = false
@@ -168,7 +195,7 @@ debug_color = Color(0, 1, 0.14999986, 1)
 position = Vector2(162, 5)
 
 [node name="NPCKael" parent="." unique_id=990429205 instance=ExtResource("6_it5oc")]
-position = Vector2(217, 75)
+position = Vector2(217, 85)
 DialogoId = "kael_painel"
 MarcarMudancaParaLabAoFinalizar = true
 MissaoConcluirAoFinalizar = "falar_kael_painel"
@@ -182,7 +209,8 @@ PontoDeEntradaId = "SpawnPortaNorte"
 position = Vector2(162, 182)
 
 [node name="PontoIngrediente" parent="." unique_id=730393683 instance=ExtResource("10_nb7re")]
-position = Vector2(235, 181)
+z_index = -1
+position = Vector2(255, 175)
 PontoId = "painel_1"
 
 [node name="PontoIngrediente2" parent="." unique_id=292444869 instance=ExtResource("10_nb7re")]
@@ -190,6 +218,7 @@ position = Vector2(95, 46)
 PontoId = "painel_2"
 
 [node name="PontoIngrediente3" parent="." unique_id=1850244383 instance=ExtResource("10_nb7re")]
+z_index = -1
 position = Vector2(243, 54)
 PontoId = "painel_3"
 
@@ -197,4 +226,3 @@ PontoId = "painel_3"
 position = Vector2(162.5, 175)
 
 [node name="HUD" parent="." unique_id=1589068247 instance=ExtResource("4_3h1sa")]
-visible = false

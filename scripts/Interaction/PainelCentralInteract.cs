@@ -28,6 +28,20 @@ namespace MissaoBios.scripts.Interaction
 
         public override void Interagir()
         {
+            var gm = GetNodeOrNull<GameManager>("/root/GameManager");
+
+            // Com os 3 puzzles concluídos, o painel entrega o relatório final.
+            if (gm != null && gm.Puzzle1Concluido && gm.Puzzle2Concluido && gm.Puzzle3Concluido)
+            {
+                var relatorio = GetNodeOrNull<RelatorioFinalUI>("/root/RelatorioFinalUIAutoload");
+                if (relatorio != null)
+                {
+                    relatorio.Abrir();
+                    return;
+                }
+                GD.PrintErr("[PainelCentral] Autoload 'RelatorioFinalUIAutoload' não encontrado (Project Settings → Autoload).");
+            }
+
             GetNode<PainelCentralUI>("/root/PainelCentralUIAutoload").Abrir();
         }
     }
