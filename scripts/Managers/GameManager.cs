@@ -20,6 +20,7 @@ namespace MissaoBios.scripts.Managers
     {
         [Signal] public delegate void MissoesAtualizadasEventHandler();
         [Signal] public delegate void InventarioAtualizadoEventHandler();
+        [Signal] public delegate void TabletAtualizadoEventHandler();
 
         private readonly Dictionary<string, float> _pontosPorPuzzle = new();
 
@@ -37,10 +38,81 @@ namespace MissaoBios.scripts.Managers
         public bool InventarioCheio => Inventario.Count >= MaxItensInventario;
         public bool TemItem(string id) => Inventario.Contains(id);
 
+        public bool Puzzle3Concluido { get; set; }
+        public List<string> AguasAnalisadas { get; private set; } = new(); // na ordem em que foram analisadas
+
+        public void RegistrarAguaAnalisada(string id)
+        {
+            if (string.IsNullOrEmpty(id) || AguasAnalisadas.Contains(id)) return;
+
+            AguasAnalisadas.Add(id);
+            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
+        }
+
+        public bool RelatorioRecebido { get; set; }
+        public double TempoTotalSegundos { get; private set; }
+
+        public bool TabletLiberado { get; private set; }
+        public List<string> IngredientesVistos { get; private set; } = new(); // na ordem em que foram achados
+        public List<CasoSalvo> Casos { get; private set; } = new();  // pacientes já examinados, de todas as rodadas
+
+        public void LiberarTablet()
+        {
+            if (TabletLiberado) return;
+
+            TabletLiberado = true;
+            EmitSignal(SignalName.TabletAtualizado);
+            AudioManager.Tocar(this, "tablet");
+            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
+        }
+
+        // Chamado pelo DialogueManager quando uma fala especial "@evento:nome" é alcançada.
+        public void ProcessarEvento(string nome)
+        {
+            if (nome == "tablet") LiberarTablet();
+        }
+
+        public void RegistrarIngredienteVisto(string id)
+        {
+            if (string.IsNullOrEmpty(id) || IngredientesVistos.Contains(id)) return;
+
+            IngredientesVistos.Add(id);
+            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
+        }
+
+        public void RegistrarCaso(int rodada, int posicao, string microrganismoId)
+        {
+            if (Casos.Exists(c => c.Rodada == rodada && c.Posicao == posicao)) return;
+
+            Casos.Add(new CasoSalvo { Rodada = rodada, Posicao = posicao, MicrorganismoId = microrganismoId });
+            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
+        }
+
+        public void MarcarCasoCurado(int rodada, int posicao)
+        {
+            var caso = Casos.Find(c => c.Rodada == rodada && c.Posicao == posicao);
+            if (caso == null || caso.Curado) return;
+
+            caso.Curado = true;
+            GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
+        }
+
         public bool MissaoConcluida(string id) =>
             Missoes.Find(m => m.Id == id)?.Estado == EstadoMissao.Concluida;
 
-        public override void _Ready() => ReiniciarEstado();
+        public override void _Ready()
+        {
+            ProcessMode = ProcessModeEnum.Always; // o tempo de missão conta mesmo com telas de puzzle abertas
+            ReiniciarEstado();
+        }
+
+        public override void _Process(double delta)
+        {
+            // Conta o tempo só dentro do jogo (fora do menu).
+            if (string.IsNullOrEmpty(SalaAtual)) return;
+            if (GetTree().CurrentScene?.SceneFilePath == "res://scenes/main/MainMenu.tscn") return;
+            TempoTotalSegundos += delta;
+        }
 
         public void ReiniciarEstado()
         {
@@ -48,8 +120,15 @@ namespace MissaoBios.scripts.Managers
             Pontuacao = 0f;
             Puzzle1Concluido = false;
             Puzzle2Concluido = false;
+            Puzzle3Concluido = false;
+            RelatorioRecebido = false;
+            TempoTotalSegundos = 0;
+            AguasAnalisadas.Clear();
             Inventario.Clear();
             Descobertas.Clear();
+            TabletLiberado = false;
+            IngredientesVistos.Clear();
+            Casos.Clear();
             KaelMudouParaLaboratorio = false;
             ProximoPontoEntrada = "";
             SalaAtual = "";
@@ -75,6 +154,11 @@ namespace MissaoBios.scripts.Managers
             new Missao { Id = "falar_jack_ingredientes", Texto = "Fale com o Dr. Jack" },
             new Missao { Id = "curar_pacientes", Texto = "Cure os pacientes (0/3)" },
             new Missao { Id = "concluir_enfermaria", Texto = "Fale com o Dr. Jack para concluir" },
+            new Missao { Id = "ir_agua", Texto = "Vá até a Sala da Água(sala Sul)" },
+            new Missao { Id = "falar_ryan", Texto = "Fale com o Ryan" },
+            new Missao { Id = "analisar_agua", Texto = "Analise as amostras de água (0/3)" },
+            new Missao { Id = "concluir_agua", Texto = "Fale com o Ryan para concluir" },
+            new Missao { Id = "receber_relatorio", Texto = "Vá ao Painel Central para receber o relatório final" },
         };
 
         public void AvancarProgresso(float valor) =>
@@ -111,7 +195,11 @@ namespace MissaoBios.scripts.Managers
             if (idx + 1 < Missoes.Count && Missoes[idx + 1].Estado == EstadoMissao.Oculta)
                 Missoes[idx + 1].Estado = EstadoMissao.Ativa;
 
+            int idxPainel = Missoes.FindIndex(m => m.Id == "falar_kael_painel");
+            if (idxPainel >= 0 && idx >= idxPainel) LiberarTablet();
+
             EmitSignal(SignalName.MissoesAtualizadas);
+            AudioManager.Tocar(this, "missao");
             GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
         }
 
@@ -147,6 +235,8 @@ namespace MissaoBios.scripts.Managers
             Pontuacao = p.Pontuacao;
             Puzzle1Concluido = p.Puzzle1Concluido;
             Puzzle2Concluido = p.Puzzle2Concluido;
+            Puzzle3Concluido = p.Puzzle3Concluido;
+            AguasAnalisadas = new List<string>(p.AguasAnalisadas ?? new List<string>());
             Inventario = new List<string>(p.Inventario ?? new List<string>());
             KaelMudouParaLaboratorio = p.KaelMudouParaLaboratorio;
             ProximoPontoEntrada = "";
@@ -169,6 +259,22 @@ namespace MissaoBios.scripts.Managers
             foreach (var d in p.Descobertas ?? new List<DescobertaSalva>())
                 Descobertas[d.MicrorganismoId] = d;
 
+            // Quem já passou pela conversa do Painel Central em um save antigo também recebe o tablet.
+            TabletLiberado = p.TabletLiberado || MissaoConcluida("falar_kael_painel");
+            IngredientesVistos = new List<string>(p.IngredientesVistos ?? new List<string>());
+            Casos = new List<CasoSalvo>();
+            foreach (var c in p.Casos ?? new List<CasoSalvo>())
+                Casos.Add(new CasoSalvo { Rodada = c.Rodada, Posicao = c.Posicao, MicrorganismoId = c.MicrorganismoId, Curado = c.Curado });
+
+            RelatorioRecebido = p.RelatorioRecebido;
+            TempoTotalSegundos = p.TempoTotalSegundos;
+
+            // Save antigo: já terminou a água, mas ainda não recebeu o relatório.
+            var relatorio = Missoes.Find(m => m.Id == "receber_relatorio");
+            if (relatorio != null && !RelatorioRecebido && MissaoConcluida("concluir_agua")
+                && relatorio.Estado == EstadoMissao.Oculta)
+                relatorio.Estado = EstadoMissao.Ativa;
+
             EmitSignal(SignalName.MissoesAtualizadas);
         }
 
@@ -177,6 +283,7 @@ namespace MissaoBios.scripts.Managers
             if (InventarioCheio || TemItem(id)) return false;
 
             Inventario.Add(id);
+            AudioManager.Tocar(this, "pegar");
             EmitSignal(SignalName.InventarioAtualizado);
             GetNodeOrNull<SaveManager>("/root/SaveManager")?.SalvarProgresso();
             return true;

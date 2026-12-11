@@ -133,6 +133,11 @@ namespace MissaoBios.scripts.Managers
                 ProgressoEstacao = gm.ProgressoEstacao,
                 Pontuacao = gm.Pontuacao,
                 PontosPorPuzzle = gm.ExportarPontosPorPuzzle(),
+                TabletLiberado = gm.TabletLiberado,
+                IngredientesVistos = new List<string>(gm.IngredientesVistos),
+                Casos = gm.Casos
+                    .Select(c => new CasoSalvo { Rodada = c.Rodada, Posicao = c.Posicao, MicrorganismoId = c.MicrorganismoId, Curado = c.Curado })
+                    .ToList(),
                 Puzzle1Concluido = gm.Puzzle1Concluido,
                 KaelMudouParaLaboratorio = gm.KaelMudouParaLaboratorio,
                 RodadaFinalizada = pm.RodadaFinalizada,
@@ -169,6 +174,22 @@ namespace MissaoBios.scripts.Managers
                 Descobertas = gm.Descobertas.Values
                     .Select(d => new DescobertaSalva { MicrorganismoId = d.MicrorganismoId, Metodo = d.Metodo, Cura = d.Cura })
                     .ToList(),
+                
+                Puzzle3Concluido = gm.Puzzle3Concluido,
+                RodadaAguaFinalizada = pm.RodadaAguaFinalizada,
+                RodadasAgua = pm.RodadasAgua,
+                AguasAnalisadas = new List<string>(gm.AguasAnalisadas),
+                AmostrasAgua = pm.AmostrasAgua
+                    .Select(a => new AguaSalva
+                    {
+                        AguaId = a.Dados.Id,
+                        Resolvida = a.Resolvida,
+                        Resposta = a.Resposta?.ToString(),
+                        DicasUsadas = a.DicasUsadas,
+                    })
+                    .ToList(),
+                RelatorioRecebido = gm.RelatorioRecebido,
+                TempoTotalSegundos = gm.TempoTotalSegundos,
             };
 
             SalvarNoDisco();
@@ -206,6 +227,16 @@ namespace MissaoBios.scripts.Managers
         public List<string> Inventario { get; set; } = new();
         public Dictionary<string, string> MapaIngredientes { get; set; } = new();
         public List<DescobertaSalva> Descobertas { get; set; } = new();
+        public bool TabletLiberado { get; set; }
+        public List<string> IngredientesVistos { get; set; } = new();
+        public List<CasoSalvo> Casos { get; set; } = new();
+        public bool Puzzle3Concluido { get; set; }
+        public bool RodadaAguaFinalizada { get; set; }
+        public int RodadasAgua { get; set; }
+        public List<AguaSalva> AmostrasAgua { get; set; } = new();
+        public List<string> AguasAnalisadas { get; set; } = new();
+        public bool RelatorioRecebido { get; set; }
+        public double TempoTotalSegundos { get; set; }
     }
 
     public class MissaoSalva
@@ -238,5 +269,21 @@ namespace MissaoBios.scripts.Managers
         public string MicrorganismoId { get; set; }
         public bool Metodo { get; set; }   // o jogador já aprendeu como eliminá-lo
         public bool Cura { get; set; }     // o jogador já curou um paciente com ele
+    }
+
+    public class CasoSalvo
+    {
+        public int Rodada { get; set; }
+        public int Posicao { get; set; }
+        public string MicrorganismoId { get; set; }
+        public bool Curado { get; set; }
+    }
+
+    public class AguaSalva
+    {
+        public string AguaId { get; set; }
+        public bool Resolvida { get; set; }
+        public string Resposta { get; set; }
+        public int DicasUsadas { get; set; }
     }
 }

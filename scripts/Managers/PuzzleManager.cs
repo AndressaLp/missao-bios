@@ -27,6 +27,15 @@ namespace MissaoBios.scripts.Managers
 
         public Microrganismo ObterMicrorganismo(string id) => _todosMicrorganismos.Find(m => m.Id == id);
 
+        private List<AmostraAgua> _todasAguas = new();
+        private readonly Dictionary<string, Queue<AmostraAgua>> _filasAgua = new();
+
+        public List<AguaEmJogo> AmostrasAgua { get; private set; } = new();
+        public bool RodadaAguaFinalizada { get; set; }
+        public int RodadasAgua { get; set; }
+
+        public AmostraAgua ObterAgua(string id) => _todasAguas.Find(a => a.Id == id);
+
         public override void _Ready()
         {
             CarregarDados();
@@ -42,6 +51,7 @@ namespace MissaoBios.scripts.Managers
             var dados = JsonSerializer.Deserialize<DadosJogo>(json, opcoesJson);
             _todosMicrorganismos = dados?.Microrganismos ?? new List<Microrganismo>();
             _substancias = dados?.SubstanciasCura ?? new List<Substancia>();
+            _todasAguas = dados?.AguaContaminada ?? new List<AmostraAgua>();
         }
 
         public void GarantirRodadaIniciada()
@@ -64,7 +74,9 @@ namespace MissaoBios.scripts.Managers
         {
             ReiniciarRodadaLaboratorio();
             ReiniciarRodadaEnfermaria();
+            ReiniciarRodadaAgua();
             RodadasEnfermaria = 0;
+            RodadasAgua = 0;
         }
 
         public void ReiniciarRodadaLaboratorio()
@@ -78,6 +90,35 @@ namespace MissaoBios.scripts.Managers
             PacientesAtuais = new List<PacienteEmJogo>();
             RodadaEnfermariaFinalizada = false;
             MapaIngredientes = new Dictionary<string, string>();
+        }
+
+        public void ReiniciarRodadaAgua()
+        {
+            AmostrasAgua = new List<AguaEmJogo>();
+            RodadaAguaFinalizada = false;
+        }
+
+        private static void Embaralhar<T>(List<T> lista)
+        {
+            var rnd = new Random();
+            for (int i = lista.Count - 1; i > 0; i--)
+            {
+                int j = rnd.Next(i + 1);
+                (lista[i], lista[j]) = (lista[j], lista[i]);
+            }
+        }
+
+        // Sorteia sem repetir, até esgotar as amostras daquele método.
+        private AmostraAgua SortearAgua(string metodo)
+        {
+            if (!_filasAgua.TryGetValue(metodo, out var fila) || fila.Count == 0)
+            {
+                var lista = _todasAguas.Where(a => a.MetodoCorreto == metodo).ToList();
+                Embaralhar(lista);
+                fila = new Queue<AmostraAgua>(lista);
+                _filasAgua[metodo] = fila;
+            }
+            return fila.Dequeue();
         }
 
         public bool GarantirRodadaEnfermariaIniciada()
@@ -101,6 +142,28 @@ namespace MissaoBios.scripts.Managers
             }
 
             RodadasEnfermaria++;
+            return true;
+        }
+
+        public bool GarantirRodadaAguaIniciada()
+        {
+            if (AmostrasAgua.Count > 0) return true;
+
+            if (_todasAguas.Count == 0)
+            {
+                GD.PrintErr("[PuzzleManager] Sem amostras de água no JSON (confira 'aguaContaminada').");
+                return false;
+            }
+
+            // 3 amostras com 3 métodos diferentes: o jogador precisa pensar em cada uma.
+            var metodos = _todasAguas.Select(a => a.MetodoCorreto).Distinct().ToList();
+            Embaralhar(metodos);
+
+            AmostrasAgua = new List<AguaEmJogo>();
+            foreach (var metodo in metodos.Take(3))
+                AmostrasAgua.Add(new AguaEmJogo { Dados = SortearAgua(metodo) });
+
+            RodadasAgua++;
             return true;
         }
 
@@ -142,6 +205,23 @@ namespace MissaoBios.scripts.Managers
             RodadaEnfermariaFinalizada = p.RodadaEnfermariaFinalizada;
             RodadasEnfermaria = p.RodadasEnfermaria;
             MapaIngredientes = new Dictionary<string, string>(p.MapaIngredientes ?? new Dictionary<string, string>());
+
+            AmostrasAgua = new List<AguaEmJogo>();
+            foreach (var salva in p.AmostrasAgua ?? new List<AguaSalva>())
+            {
+                var dados = _todasAguas.Find(a => a.Id == salva.AguaId);
+                if (dados == null) continue;
+
+                AmostrasAgua.Add(new AguaEmJogo
+                {
+                    Dados = dados,
+                    Resolvida = salva.Resolvida,
+                    Resposta = Enum.TryParse<QualidadeResposta>(salva.Resposta, out var qualidade) ? qualidade : null,
+                    DicasUsadas = salva.DicasUsadas,
+                });
+            }
+            RodadaAguaFinalizada = p.RodadaAguaFinalizada;
+            RodadasAgua = p.RodadasAgua;
         }
 
         // Um ponto de coleta por ingrediente: 3 em cada sala.
